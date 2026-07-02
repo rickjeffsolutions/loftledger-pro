@@ -1,0 +1,141 @@
+# LoftLedger Pro .gitignore
+# started this file on a friday, it is now wednesday, there are 47 CSVs in root
+
+# ------------------------------------------------------------------
+# BUILD ARTIFACTS
+# ------------------------------------------------------------------
+dist/
+build/
+out/
+*.egg-info/
+__pycache__/
+*.pyc
+*.pyo
+.cache/
+.next/
+.nuxt/
+
+# ------------------------------------------------------------------
+# TIMING DEVICE DUMPS
+# TODO: ask Renata why the Benzing unit writes to /tmp AND /var/log
+# both. both. WHY BOTH.
+# ------------------------------------------------------------------
+timing_dumps/
+*.benzing
+*.clk
+*.tdf
+*.bricon
+device_raw/
+sync_buffer/
+loft_sync_*.bin
+arrival_raw_*.dat
+clockin_dump_*/
+
+# this one specific folder from Mikkel's test rig, не трогай
+field_test_oslo_march/
+
+# ------------------------------------------------------------------
+# THE 47 TEST CSVs (JIRA-8827 — "just commit them temporarily")
+# that was 6 months ago. 6 MONTHS.
+# ------------------------------------------------------------------
+test_data/
+*.test.csv
+race_results_TEST*.csv
+results_mock_*.csv
+sample_loft_*.csv
+dummy_birds*.csv
+# pourquoi est-ce qu'il y a un fichier qui s'appelle "final_FINAL_v3_USE_THIS.csv"
+# je sais pas mais on l'ignore quand même
+*_FINAL_*.csv
+*_USE_THIS*.csv
+scratch_*.csv
+
+# ------------------------------------------------------------------
+# ENVIRONMENT / SECRETS
+# Fatima said she'd rotate these but the dev key is still the same
+# one from January so apparently we're doing this
+# ------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+*.secret
+config.local.*
+secrets.yml
+api_keys.json
+
+# ------------------------------------------------------------------
+# NODE / PYTHON / GO
+# ------------------------------------------------------------------
+node_modules/
+.pnp
+.pnp.js
+venv/
+.venv/
+env/
+pip-selfcheck.json
+*.mod.sum.bak
+vendor/
+
+# ------------------------------------------------------------------
+# LOGS
+# ------------------------------------------------------------------
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+loftledger-*.log
+race_day_*.log
+
+# ------------------------------------------------------------------
+# DB / LOCAL STORAGE
+# ------------------------------------------------------------------
+*.sqlite
+*.sqlite3
+*.db
+*.db-shm
+*.db-wal
+local_db/
+# CR-2291 — we had a production .sqlite in git for 3 weeks in 2024
+# we do not speak of this
+
+# ------------------------------------------------------------------
+# IDE
+# ------------------------------------------------------------------
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+.project
+.classpath
+
+# ------------------------------------------------------------------
+# TESTING
+# ------------------------------------------------------------------
+coverage/
+.nyc_output/
+htmlcov/
+.pytest_cache/
+*.snap.old
+jest_results/
+
+# temp renders from the race map visualizer, each one is like 400mb
+# Tobias keeps generating these locally and then wondering why git is slow
+renders/
+*.race_map.png
+heatmap_export_*/
+
+# ------------------------------------------------------------------
+# MISC THINGS I KEEP FORGETTING
+# ------------------------------------------------------------------
+*.bak
+*.orig
+*.tmp
+TODO_personal.txt
+notes_for_self*.txt
+# 이거 왜 커밋됐었냐 진짜
+loft_schema_old/
